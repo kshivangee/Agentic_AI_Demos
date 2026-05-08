@@ -32,3 +32,13 @@ prompts = ChatPromptTemplate.from_messages([
 
     "user_prompt","Input prompt is : {input}"
 ])
+
+input_prompt = input("Please provide a user prompt to evaluate: ")
+if input_prompt is None:
+  prompt_value= prompts.format_prompt(input= input_prompt)
+else: 
+  prompt_value = prompts.format_prompt(input="Give me information about AI")
+
+chain = prompts|llm|StrOutputParser()
+response = chain.invoke(prompt_value)
+print(response)
